@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Sidecar Recorder",
+  "version": "0.1.0",
+  "description": "Automatically record practice audio alongside ChatGPT transcripts and feedback.",
+  "permissions": ["activeTab", "audioCapture", "sidePanel", "storage", "tabs"],
+  "host_permissions": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "side-panel/index.html"
+  },
+  "action": {
+    "default_title": "Open ChatGPT Sidecar Recorder"
+  }
+}
